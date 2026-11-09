@@ -1,0 +1,7 @@
+[project]
+name = "inflearn-kimik3-vibecoding"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
