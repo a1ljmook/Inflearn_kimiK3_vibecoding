@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://localhost:11434",
+    "ANTHROPIC_AUTH_TOKEN": "ollama",
+    "ANTHROPIC_API_KEY": "",
+    "ANTHROPIC_MODEL": "gemma4:e2b",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "gemma4:e2b",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "qwen3.5:4b",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "llama3.2:3b",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "llama3.2:3b",
+    "CLAUDE_CODE_ATTRIBUTION_HEADER": "0"
+  },
+  "language": "korean",
+  "effortLevel": "medium",
+  "autoUpdatesChannel": "latest",
+  "autoMemoryEnabled": true
+}

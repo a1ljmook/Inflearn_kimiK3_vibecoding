@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>커피값 환산기</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; }
+    input, button { padding: 0.5rem; margin: 1rem 0; }
+    #result { margin-top: 2rem; font-size: 1.2rem; }
+  </style>
+</head>
+<body>
+  <h1>커피값 환산기</h1>
+  <label for="dollars">달러 금액 입력:</label>
+  <input type="number" id="dollars" min="0" step="0.01">
+  <button onclick="calculate()">계산하기</button>
+  <div id="result"></div>
+
+  <script>
+    function calculate() {
+      const dollarsInput = document.getElementById('dollars').value;
+      if (dollarsInput === "" || isNaN(dollarsInput)) {
+        document.getElementById('result').innerHTML = "유효한 달러 금액을 입력하세요.";
+        return;
+      }
+      const dollars = parseFloat(dollarsInput);
+      const won = dollars * 1400;
+      const coffeeCount = won / 5000;
+      const integerCoffeeCount = Math.floor(coffeeCount);
+
+      let resultHTML = `
+        <p>${dollars} 달러 = ${won.toLocaleString()} 원</p>
+        <p>커피 ${coffeeCount.toFixed(2)} 잔</p>
+      `;
+
+      // Add coffee emojis
+      let coffeeIcons = '';
+      for (let i = 0; i < integerCoffeeCount; i++) {
+        coffeeIcons += '☕';
+      }
+      if (coffeeIcons) {
+        resultHTML += `<p>${coffeeIcons}</p>`;
+      }
+
+      document.getElementById('result').innerHTML = resultHTML;
+    }
+  </script>
+</body>
+</html>
