@@ -4,32 +4,101 @@
   <meta charset="UTF-8">
   <title>커피값 환산기</title>
   <style>
-    body { font-family: sans-serif; margin: 2rem; }
-    input, button { padding: 0.5rem; margin: 1rem 0; }
-    #result { margin-top: 2rem; font-size: 1.2rem; }
+    body {
+      background-color: #8B4513; /* saddle brown */
+      color: #FFF8E1; /* cream */
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding: 2rem;
+      box-sizing: border-box;
+    }
+    .container {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 2rem;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 400px;
+      backdrop-filter: blur(5px);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+    input, button {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border: none;
+      border-radius: 5px;
+      box-sizing: border-box;
+      font-size: 1rem;
+    }
+    input[type="number"] {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #FFF8E1;
+    }
+    input[type="number"]::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+    button {
+      background-color: #654321; /* dark brown */
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #5A3A1B;
+    }
+    #result {
+      margin-top: 1.5rem;
+      font-size: 1.2rem;
+      text-align: center;
+      line-height: 1.6;
+    }
   </style>
 </head>
 <body>
-  <h1>커피값 환산기</h1>
-  <label for="dollars">달러 금액 입력:</label>
-  <input type="number" id="dollars" min="0" step="0.01">
-  <button onclick="calculate()">계산하기</button>
-  <div id="result"></div>
+  <div class="container">
+    <h1>커피값 환산기</h1>
+    <label for="exchange-rate">환율 (원/달러):</label>
+    <input type="number" id="exchange-rate" min="0" step="1" value="1400">
+    <label for="dollars">달러 금액 입력:</label>
+    <input type="number" id="dollars" min="0" step="0.01">
+    <button onclick="calculate()">계산하기</button>
+    <div id="result"></div>
+  </div>
 
   <script>
     function calculate() {
+      const exchangeRateInput = document.getElementById('exchange-rate').value;
       const dollarsInput = document.getElementById('dollars').value;
+      if (exchangeRateInput === "" || isNaN(exchangeRateInput)) {
+        document.getElementById('result').innerHTML = "유효한 환율을 입력하세요.";
+        return;
+      }
       if (dollarsInput === "" || isNaN(dollarsInput)) {
         document.getElementById('result').innerHTML = "유효한 달러 금액을 입력하세요.";
         return;
       }
+      const exchangeRate = parseFloat(exchangeRateInput);
       const dollars = parseFloat(dollarsInput);
-      const won = dollars * 1400;
+      const won = dollars * exchangeRate;
       const coffeeCount = won / 5000;
       const integerCoffeeCount = Math.floor(coffeeCount);
 
       let resultHTML = `
-        <p>${dollars} 달러 = ${won.toLocaleString()} 원</p>
+        <p>${dollars} 달러 = ${won.toLocaleString()} 원 (환율: ${exchangeRate})</p>
         <p>커피 ${coffeeCount.toFixed(2)} 잔</p>
       `;
 
