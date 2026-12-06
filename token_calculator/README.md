@@ -23,6 +23,38 @@
    ```
 3. 브라우저에서 `http://localhost:3000` 접속
 
+
+## 실행중인지 확인
+
+### 포트로 확인
+(bash)
+netstat -ano | grep :3000
+(powershell)
+netstat -ano | findstr :3000
+### node 프로세스 전체 확인
+(bash)
+tasklist | grep -i node
+
+## 프로세스 종료
+
+### 다른 터미널에서 PID로 종료
+(bash) 포트로 PID 확인 후
+netstat -ano | grep :3000
+(bash) PID 종료 (Git Bash에서는 슬래시가 경로로 변환되므로 // 사용)
+taskkill //PID 12345 //F
+(bash) 자식 프로세스까지 함께 종료하려면
+taskkill //PID 12345 //T //F
+
+(powershell)
+taskkill /PID 12345 /F
+
+### 노드 프로세스 전부 종료
+(bash)
+taskkill //IM node.exe //F
+(powershell)
+taskkill /IM node.exe /F
+
+
 ## 가격 수정
 
 `src/lib/pricing.ts` 파일을 열어 각 모델의 가격을 편집하세요.
