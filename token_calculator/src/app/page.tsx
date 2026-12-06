@@ -134,10 +134,14 @@ export default function Home() {
           />
         </div>
 
+        {/* Disable button if all fields empty or any field contains invalid/negative number */}
         <button
           onClick={calculate}
           disabled={
-            !(inputTokens.trim() || outputTokens.trim() || cacheTokens.trim())
+            !(inputTokens.trim() || outputTokens.trim() || cacheTokens.trim()) ||
+            !( (inputTokens === '' || (!isNaN(parseFloat(inputTokens)) && parseFloat(inputTokens) >= 0)) &&
+               (outputTokens === '' || (!isNaN(parseFloat(outputTokens)) && parseFloat(outputTokens) >= 0)) &&
+               (cacheTokens === '' || (!isNaN(parseFloat(cacheTokens)) && parseFloat(cacheTokens) >= 0)) )
           }
           className="w-full px-4 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50"
         >

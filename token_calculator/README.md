@@ -73,5 +73,8 @@ npm start
 ```
 또는 Vercel 등에 배포 가능.
 
+프로덕션 주소는 https://tokencalculator-nu.vercel.app 입니다.
+
 ---
 구현 완료: 2026-12-05
+Vercel 배포 완료: 2026-12-06
