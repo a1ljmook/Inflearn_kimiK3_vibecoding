@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { models } from '@/lib/pricing';
 
-const COFFEE_PRICE_KRW = 5000; // 한 잔 가격
+const COFFEE_PRICE_USD = 5000 / 1400; // 한 잔 가격 (USD), 환율 1,400원/달러 기준
 
 export default function Home() {
   const [inputTokens, setInputTokens] = useState('');
@@ -64,7 +64,7 @@ export default function Home() {
     const cheapestCost = cheapest.cost;
 
     // Coffee cups (round to 2 decimal places)
-    const coffeeCups = Math.max(0, cheapestCost / COFFEE_PRICE_KRW);
+    const coffeeCups = Math.max(0, cheapestCost / COFFEE_PRICE_USD);
 
     const newEntry = {
       id: Date.now().toString(),
@@ -157,7 +157,7 @@ export default function Home() {
                     모델
                   </th>
                   <th className="px-4 py-2 text-left text-sm font-medium text-gray-700 dark:text-gray-300">
-                    비용 (KRW)
+                    비용 (USD)
                   </th>
                 </tr>
               </thead>
@@ -197,7 +197,7 @@ export default function Home() {
               <span className="text-blue-600">
                 {history[0].results.find(
                   r => r.model === history[0].cheapestModel
-                )?.cost.toFixed(4) ?? '0'} KRW
+                )?.cost.toFixed(4) ?? '0'} USD
               </span>
             </p>
             <p className="text-lg font-semibold text-gray-800 dark:text-gray-200">
