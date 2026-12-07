@@ -86,9 +86,92 @@ export default function Home() {
     }
   };
 
+  const downloadHistoryAsCSV = () => {
+    if (history.length === 0) {
+      alert('다운로드할 기록이 없습니다.');
+      return;
+    }
+
+    // CSV 헤더 생성
+    const headers = [
+      'timestamp',
+      'input_tokens',
+      'output_tokens',
+      'cache_tokens',
+      'model',
+      'cost_usd',
+      'cheapest_model',
+      'coffee_cups_equivalent'
+    ];
+
+    // CSV 행 생성
+    const rows = history.flatMap(entry =>
+      entry.results.map(result => ({
+        timestamp: entry.timestamp,
+        input_tokens: entry.input,
+        output_tokens: entry.output,
+        cache_tokens: entry.cache,
+        model: result.model,
+        cost_usd: result.cost.toFixed(4),
+        cheapest_model: entry.cheapestModel,
+        coffee_cups_equivalent: entry.coffeeCups
+      }))
+    );
+
+    // CSV 문자열 생성
+    const csvContent = [
+      headers.join(','),
+      ...rows.map(row => {
+        const cells = headers.map(header => {
+          // @ts-ignore - We know these keys exist on the row object
+          let value = row[header];
+          // 값에 쉼표나 줄바꿈이 포함된 경우 따옴표로 감싸기
+          const strValue = String(value);
+          if (strValue.includes(',') || strValue.includes('\n') || strValue.includes('"')) {
+            return `"${strValue.replace(/"/g, '""')}"`;
+          }
+          return strValue;
+        });
+        return cells.join(',');
+      })
+    ].join('\n');
+
+    // Blob 생성 및 다운로드
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    link.setAttribute(
+      'download',
+      `token_calculation_history_${new Date().toISOString().slice(0, 10)}.csv`
+    );
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col items-center p-6">
-      <h1 className="text-3xl font-bold mb-6">토큰 비용 계산기</h1>
+      <div className="w-full max-w-xl mb-4">
+        <h1 className="text-3xl font-bold">토큰 비용 계산기</h1>
+        <div className="mt-2 flex space-x-3">
+          <a
+            href="/models"
+            className="px-3 py-1 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
+          >
+            모델 관리
+          </a>
+          <a
+            href="https://tokencalculator-nu.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3 py-1 bg-green-600 text-white text-sm rounded hover:bg-green-700"
+          >
+            라이브 버전
+          </a>
+        </div>
+      </div>
 
       <div className="w-full max-w-xl space-y-4">
         {/* Input fields */}
@@ -209,6 +292,16 @@ export default function Home() {
                 {history[0].coffeeCups} 잔
               </span>
             </p>
+
+            {/* CSV Download Button */}
+            <div className="mt-4 flex items-center">
+              <button
+                onClick={downloadHistoryAsCSV}
+                className="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700"
+              >
+                계산 기록 CSV 다운로드
+              </button>
+            </div>
           </div>
 
           {/* History list */}
